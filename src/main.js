@@ -1,10 +1,6 @@
 import "./style.css";
 import { TodoTask } from "./models/TodoTask.js";
 
-/* const handleClick = (todo) => {
-	console.log(todo);
-}; */
-
 const handleSubmit = (e) => {
 	e.preventDefault();
 
@@ -17,9 +13,6 @@ const handleSubmit = (e) => {
 	todos.push(todo);
 
 	localStorage.setItem("todos", JSON.stringify(todos));
-
-
-    //console.log(textFromUser.value);
 	createTodo();
 };
 
@@ -34,22 +27,37 @@ const createTodo = () => {
     doneContainer.innerHTML = "";
 
 	for (let i = 0; i < todos.length; i++) {
-		// const todoDiv = document.createElement("div"); // oklart?
 
+        document.getElementById("textFromUser").value = "";
 		const todoTextTag = document.createElement("li");
         const myCheckBox = document.createElement("input")
         myCheckBox.setAttribute("type", "checkbox");
         myCheckBox.className = "checkbox";
-        //myRadioButton.className = "radio-button";
         myCheckBox.checked = todos[i].doneTask;
 
-        
 		todoTextTag.innerHTML = todos[i].todoText;
 
         todoTextTag.prepend(myCheckBox);
 		//todoContainer.appendChild(todoTextTag);
 
         if (todos[i].doneTask) {
+            
+            // Skapa "ta bort"-knapp
+			const deleteBtn = document.createElement("button");
+			deleteBtn.textContent = "💀";
+			deleteBtn.className = "delete-btn";
+
+			// Lägg till knapp i li
+			todoTextTag.appendChild(deleteBtn);
+
+			// Lägg till event på knappen
+			deleteBtn.addEventListener("click", () => {
+				todos.splice(i, 1); // ta bort från arrayen
+				localStorage.setItem("todos", JSON.stringify(todos));
+				createTodo(); // uppdatera listan
+			});
+
+
             doneContainer.appendChild(todoTextTag);
             console.log(todos[i].doneTask);
 
@@ -57,34 +65,25 @@ const createTodo = () => {
             todoContainer.appendChild(todoTextTag);
         }
         myCheckBox.addEventListener("click", () => {
-        //handleClick(todos[i]);
+        
             todos[i].doneTask = myCheckBox.checked;
             localStorage.setItem("todos", JSON.stringify(todos));
             createTodo();
             
-
         });
-
 	}
 };
 
 createTodo();
 
-		
 document.getElementById("todoForm").addEventListener("submit", handleSubmit);
 
 document.getElementById("show-completed").addEventListener("click", () => {
   const doneList = document.getElementById("done-list");
-  //doneList.classList.contains("hidden") lägg till klassen .hidden 
+
     if (doneList.classList.contains("hidden")) {
         doneList.classList.toggle("shown");
     } else {
         doneList.classList.contains("shown");
     }
-
-  /* if (doneList.style.display === "none") {
-    doneList.style.display = "block";
-  } else {
-    doneList.style.display = "none"
-  } */
 });
