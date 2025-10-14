@@ -43,6 +43,10 @@ h1 {
   text-align: center;
 }
 
+#app ul li input.radio-button {
+  padding-right: 2rem;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
