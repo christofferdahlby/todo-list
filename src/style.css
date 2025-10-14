@@ -87,6 +87,18 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+/* #done-list {
+  display: none;
+} */
+
+#done-list.hidden {
+  display: none;
+}
+
+#done-list.shown {
+  display: block;
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

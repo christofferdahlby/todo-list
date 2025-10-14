@@ -23,20 +23,6 @@ const handleSubmit = (e) => {
 	createTodo();
 };
 
-/* class TodoTask {
-
-	id;
-	todoText;
-	doneTask;
-
-	constructor(id, todoText, doneTask) {
-
-	this.id = id;				//tilldela inläggen detta id
-	this.todoText = todoText;
-	this.doneTask = doneTask
-	}
-} */
-
 const todos = JSON.parse(localStorage.getItem("todos") || "[]");
 
 const createTodo = () => {
@@ -66,6 +52,7 @@ const createTodo = () => {
         if (todos[i].doneTask) {
             doneContainer.appendChild(todoTextTag);
             console.log(todos[i].doneTask);
+
         } else {
             todoContainer.appendChild(todoTextTag);
         }
@@ -86,3 +73,18 @@ createTodo();
 		
 document.getElementById("todoForm").addEventListener("submit", handleSubmit);
 
+document.getElementById("show-completed").addEventListener("click", () => {
+  const doneList = document.getElementById("done-list");
+  //doneList.classList.contains("hidden") lägg till klassen .hidden 
+    if (doneList.classList.contains("hidden")) {
+        doneList.classList.toggle("shown");
+    } else {
+        doneList.classList.contains("shown");
+    }
+
+  /* if (doneList.style.display === "none") {
+    doneList.style.display = "block";
+  } else {
+    doneList.style.display = "none"
+  } */
+});
