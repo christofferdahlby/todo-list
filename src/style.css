@@ -1,4 +1,4 @@
-:root {
+/* :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -85,21 +85,39 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
-}
+} */
 
 /* #done-list {
   display: none;
 } */
 
-#done-list.hidden {
+/* #done-list .list-group-item:last-child {
+  border-bottom: 1px solid rgba(0,0,0,.125);
+} */
+
+/* #done-list.hidden {
   display: none;
 }
 
 #done-list.shown {
   display: block;
 }
+ */
 
-@media (prefers-color-scheme: light) {
+
+/* #done-list .list-group-item {
+  border-bottom: none; /* ta bort alla mellanbordrar
+} */
+
+#done-list {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+#done-list .list-group-item:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125); /* lägg bara på den sista */
+}
+/* @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
     background-color: #ffffff;
@@ -110,4 +128,4 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
-}
+} */

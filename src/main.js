@@ -31,8 +31,9 @@ const createTodo = () => {
         document.getElementById("textFromUser").value = "";
 		const todoTextTag = document.createElement("li");
         const myCheckBox = document.createElement("input")
+        todoTextTag.setAttribute("class", "list-group-item d-flex align-items-center");
         myCheckBox.setAttribute("type", "checkbox");
-        myCheckBox.className = "checkbox";
+        myCheckBox.className = "form-check-input me-3 mt-0";
         myCheckBox.checked = todos[i].doneTask;
 
 		todoTextTag.innerHTML = todos[i].todoText;
@@ -44,8 +45,8 @@ const createTodo = () => {
             
             // Skapa "ta bort"-knapp
 			const deleteBtn = document.createElement("button");
-			deleteBtn.textContent = "💀";
-			deleteBtn.className = "delete-btn";
+			deleteBtn.textContent = "Ta Bort";
+			deleteBtn.className = "btn btn-sm btn-danger ms-auto flex-shrink-0";
 
 			// Lägg till knapp i li
 			todoTextTag.appendChild(deleteBtn);
@@ -78,12 +79,15 @@ createTodo();
 
 document.getElementById("todoForm").addEventListener("submit", handleSubmit);
 
-document.getElementById("show-completed").addEventListener("click", () => {
+document.getElementById("show-completed").addEventListener("click", (e) => {
   const doneList = document.getElementById("done-list");
+  const btn = e.target;
 
-    if (doneList.classList.contains("hidden")) {
-        doneList.classList.toggle("shown");
+  doneList.classList.toggle("visually-hidden");
+
+    if (doneList.classList.contains("visually-hidden")) {
+        btn.textContent = "Visa Slutförda"; //doneList.classList.toggle("shown");
     } else {
-        doneList.classList.contains("shown");
+        btn.textContent = "Dölj Slutförda"; //doneList.classList.contains("shown");
     }
 });
