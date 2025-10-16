@@ -1,18 +1,17 @@
 import { TodoTask } from "../models/TodoTask.js";
+import { saveTodos } from "../utils/storage.js";
+import { todos } from "../utils/todosArray.js";
+import { createTodo } from "../utils/createTodo.js";
 
 export const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const id = Date.now();
-    const todoText = document.getElementById("textFromUser").value;
-    const doneTask = false;
+  const todoText = document.getElementById("textFromUser").value.trim(); // trim tar bort mellanslag före och efter texten
+  if (!todoText) return; // förhindra tomma todos
 
-    const todo = new TodoTask(id, todoText, doneTask);
+  const todo = new TodoTask(Date.now(), todoText, false);
+  todos.push(todo);
 
-    todos.push(todo);
-
-    localStorage.setItem("todos", JSON.stringify(todos));
-    createTodo();
+  saveTodos(todos);
+  createTodo();
 };
-
-const todos = JSON.parse(localStorage.getItem("todos") || "[]");

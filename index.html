@@ -16,11 +16,16 @@
         <label for="textFromUser" class="form-label">To Do List</label>
         <input type="text" id="textFromUser" class="form-control mb-2" />
         <div class="d-flex justify-content-between">
-        <button class="btn btn-primary mb-2">Spara!</button>
-        <button type="button" id="show-completed" class="btn btn-secondary mb-2">Visa Slutförda</button>
+          <button class="btn btn-primary mb-2">Spara!</button>
+          <select id="sort-select" class="form-select sort-dropdown mb-2 ms-2 me-2">
+            <option value>Sortera</option>
+            <option value="newest">Nyast först</option>
+            <option value="oldest">Äldst först</option>
+          </select>
+          <button type="button" id="show-completed" class="btn btn-secondary mb-2">Visa Slutförda</button>
         </div>
       </form>
-      <!-- <button id="show-completed">Visa Slutförda</button> -->
+      
       <ul id="todo-list" class="list-group list-group-flush"></ul>
       <ul id="done-list" class="visually-hidden list-group list-group-flush border-top-0"></ul>
     </div>
