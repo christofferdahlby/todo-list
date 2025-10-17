@@ -1,5 +1,5 @@
 #done-list {
-  border-bottom-left-radius: 0;
+  border-bottom-left-radius: 0; /* ville inte ha rundade hörn */
   border-bottom-right-radius: 0;
 }
 

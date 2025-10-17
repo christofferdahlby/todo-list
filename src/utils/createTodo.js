@@ -29,10 +29,10 @@ export const createTodo = () => {
       deleteBtn.textContent = "Ta Bort";
       deleteBtn.className = "btn btn-sm btn-danger ms-auto flex-shrink-0";
 
-      deleteBtn.addEventListener("click", () => {
+      deleteBtn.addEventListener("click", () => { // tar bort avklarade todos
         todos.splice(i, 1);
-        saveTodos(todos);
-        createTodo();
+        saveTodos(todos); // spara ändringen i localStorage
+        createTodo(); // uppdatera
       });
 
       todoTextTag.appendChild(deleteBtn);

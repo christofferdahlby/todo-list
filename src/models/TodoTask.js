@@ -6,8 +6,8 @@ export class TodoTask {
 
 	constructor(id, todoText, doneTask) {
 
-	this.id = id;				//tilldela inläggen detta id
-	this.todoText = todoText;
-	this.doneTask = doneTask
+	this.id = id;						// ge inlägg en tidstämpel för att kunna sortera
+	this.todoText = todoText;			// inläggens text
+	this.doneTask = doneTask			// boolean så jag kan checka om något eller klart eller ej
 	}
 }
